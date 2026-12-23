@@ -1,0 +1,16 @@
+{
+  "name": "adapter-drawer",
+  "version": "1.0.0",
+  "description": "Find out which old power adapter is safe to use with which device.",
+  "license": "MIT",
+  "author": "Thinuda Weththasingha",
+  "homepage": "https://thinuda-git.github.io/adapter-drawer/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Thinuda-GIT/adapter-drawer.git"
+  },
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  }
+}

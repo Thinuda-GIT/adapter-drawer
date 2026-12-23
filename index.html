@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; connect-src 'none'; form-action 'none'">
+  <title>adapter-drawer: which old power adapter fits this device?</title>
+  <meta name="description" content="List the power adapters in your drawer and the devices you own. See which pairs are safe, which to check, and which could cause damage.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%231b1b1b'/%3E%3Cpath d='M17 4 8 18h7l-1 10 10-15h-8z' fill='%23f7d432'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="band">
+    <header class="bar">
+      <p class="name">adapter-drawer</p>
+      <a href="https://github.com/Thinuda-GIT/adapter-drawer">Source code</a>
+    </header>
+    <div class="intro">
+      <h1>Which of these old adapters is safe to use?</h1>
+      <p>Add your devices and the adapters in your drawer. The table shows which pairs work.</p>
+    </div>
+  </div>
+
+  <main>
+    <form id="form" class="add" novalidate>
+      <fieldset class="kind">
+        <legend>What are you adding?</legend>
+        <label><input type="radio" name="type" value="adapters" checked> <span>An adapter</span></label>
+        <label><input type="radio" name="type" value="devices"> <span>A device</span></label>
+      </fieldset>
+
+      <label>Name <input id="name" maxlength="60" autocomplete="off" placeholder="Old router adapter" required></label>
+      <label id="label-row">What the label says <input id="label" autocomplete="off" placeholder="OUTPUT: 12V 1.5A"></label>
+      <p class="hint" id="hint" aria-live="polite">Type the OUTPUT line and the boxes below fill in.</p>
+
+      <div class="pair">
+        <label>Volts (V) <input id="volts" inputmode="decimal" autocomplete="off"></label>
+        <label><span id="amps-label">Amps it can give (A)</span> <input id="amps" inputmode="decimal" autocomplete="off"></label>
+      </div>
+      <div class="pair">
+        <label>Power type
+          <select id="kind"><option value="DC">DC (⎓)</option><option value="AC">AC (~)</option></select>
+        </label>
+        <label>Plug size
+          <select id="plug"></select>
+        </label>
+      </div>
+      <fieldset class="centre" id="centre">
+        <legend>Plug symbol</legend>
+        <label><input type="radio" name="centre" value="+"> <span data-symbol="+">Centre positive</span></label>
+        <label><input type="radio" name="centre" value="-"> <span data-symbol="-">Centre negative</span></label>
+        <label><input type="radio" name="centre" value="" checked> <span>Not sure</span></label>
+      </fieldset>
+      <button class="main" id="add">Add this adapter</button>
+      <p class="hint" id="said" role="status"></p>
+    </form>
+
+    <section class="work" aria-label="Your list">
+      <div id="empty">
+        <h2>How to read the label</h2>
+        <div class="plate big">
+          <p class="dim">INPUT: 100-240V~ 50/60Hz 0.5A</p>
+          <p class="hot">OUTPUT: 12V ⎓ 1.5A</p>
+          <p data-symbol="+"></p>
+        </div>
+        <ol class="guide">
+          <li><b>Ignore INPUT.</b> That is the wall socket side.</li>
+          <li><b>Copy OUTPUT.</b> The volts must match your device. The amps must be the same or higher.</li>
+          <li><b>Look at the plug symbol.</b> It shows whether the centre of the plug is + or -. It must be the same on both.</li>
+        </ol>
+        <button type="button" id="example">Show me an example drawer</button>
+      </div>
+
+      <div id="full" hidden>
+        <div class="scroll" tabindex="0" role="region" aria-label="Table of devices and adapters">
+          <table id="table"></table>
+        </div>
+        <div id="why" aria-live="polite"></div>
+        <p id="spare" class="hint"></p>
+        <div class="tools">
+          <button type="button" id="print">Print</button>
+          <button type="button" id="save">Save as a file</button>
+          <button type="button" id="open">Open a saved file</button>
+          <button type="button" id="clear">Clear everything</button>
+        </div>
+      </div>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+      <p class="hint keep">Your list is kept in this browser only. This covers round plugs and older USB plugs. USB-C chargers and devices agree on the voltage by themselves, so any good USB-C charger is safe. Never use an adapter that is cracked, buzzing, very hot, or has a damaged cable.</p>
+    </section>
+  </main>
+
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
